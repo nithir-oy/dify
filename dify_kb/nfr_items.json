@@ -1,0 +1,1125 @@
+{
+  "description": "非機能要件シミュレーターの要件項目と選択肢",
+  "generated": "2026-11-27",
+  "counts": {
+    "fields": 77,
+    "basic": 33,
+    "detail": 44
+  },
+  "sections": [
+    {
+      "id": "availability",
+      "title": "可用性要件",
+      "short_name": "可用性",
+      "fields": [
+        {
+          "id": "service_hours",
+          "label": "サービス提供時間",
+          "level": "basic",
+          "required": true,
+          "type": "select",
+          "options": [
+            "平日日中(9:00〜18:00)",
+            "平日拡張(8:00〜22:00)",
+            "24時間365日"
+          ],
+          "interview_question": "サービスを利用する曜日・時間帯と、計画停止してよい時間帯を教えてください"
+        },
+        {
+          "id": "planned_downtime",
+          "label": "計画停止(メンテナンス)",
+          "level": "detail",
+          "required": false,
+          "type": "select",
+          "options": [
+            "なし",
+            "月1回(夜間)",
+            "四半期1回",
+            "年数回(連休中)"
+          ],
+          "example": "月1回(夜間)",
+          "interview_question": "サービスを利用する曜日・時間帯と、計画停止してよい時間帯を教えてください"
+        },
+        {
+          "id": "uptime",
+          "label": "目標稼働率 (%)",
+          "level": "basic",
+          "required": true,
+          "type": "number",
+          "min": 99,
+          "max": 99.999,
+          "step": 0.001,
+          "interview_question": "システムが止まったりデータが失われたりすると、業務や売上にどんな影響が出ますか？どのくらいの時間・範囲なら許容できますか？"
+        },
+        {
+          "id": "rto",
+          "label": "RTO (目標復旧時間)",
+          "level": "basic",
+          "required": true,
+          "type": "select",
+          "options": [
+            "15分以内",
+            "1時間以内",
+            "4時間以内",
+            "8時間以内",
+            "24時間以内",
+            "翌営業日"
+          ],
+          "interview_question": "システムが止まったりデータが失われたりすると、業務や売上にどんな影響が出ますか？どのくらいの時間・範囲なら許容できますか？"
+        },
+        {
+          "id": "rpo",
+          "label": "RPO (目標復旧時点)",
+          "level": "basic",
+          "required": true,
+          "type": "select",
+          "options": [
+            "0(直前まで)",
+            "5分前",
+            "1時間前",
+            "24時間前(日次バックアップ時点)"
+          ],
+          "interview_question": "システムが止まったりデータが失われたりすると、業務や売上にどんな影響が出ますか？どのくらいの時間・範囲なら許容できますか？"
+        },
+        {
+          "id": "redundancy",
+          "label": "冗長構成",
+          "level": "basic",
+          "required": true,
+          "type": "select",
+          "options": [
+            "単一構成",
+            "マルチAZ",
+            "マルチリージョン"
+          ],
+          "interview_question": "大規模な障害や災害が起きたとき、どこまで備える必要がありますか？バックアップの保管についてもお聞かせください"
+        },
+        {
+          "id": "dr",
+          "label": "災害対策 (DR) 構成",
+          "level": "basic",
+          "required": true,
+          "type": "select",
+          "options": [
+            "なし",
+            "バックアップのみ遠隔地保管",
+            "コールドスタンバイ",
+            "ウォームスタンバイ",
+            "ホットスタンバイ(Active-Active)"
+          ],
+          "interview_question": "大規模な障害や災害が起きたとき、どこまで備える必要がありますか？バックアップの保管についてもお聞かせください"
+        },
+        {
+          "id": "backup",
+          "label": "バックアップ頻度",
+          "level": "basic",
+          "required": true,
+          "type": "select",
+          "options": [
+            "取得しない",
+            "日次",
+            "日次差分+週次フル",
+            "1時間ごと",
+            "継続的(ログ連続退避)"
+          ],
+          "interview_question": "大規模な障害や災害が起きたとき、どこまで備える必要がありますか？バックアップの保管についてもお聞かせください"
+        },
+        {
+          "id": "backup_retention",
+          "label": "バックアップ保存期間",
+          "level": "detail",
+          "required": false,
+          "type": "select",
+          "options": [
+            "7日",
+            "30日",
+            "90日",
+            "1年以上"
+          ],
+          "example": "30日",
+          "interview_question": "大規模な障害や災害が起きたとき、どこまで備える必要がありますか？バックアップの保管についてもお聞かせください"
+        },
+        {
+          "id": "backup_location",
+          "label": "バックアップ保管場所",
+          "level": "detail",
+          "required": false,
+          "type": "select",
+          "options": [
+            "同一リージョン",
+            "別リージョン(遠隔地)"
+          ],
+          "example": "同一リージョン",
+          "interview_question": "大規模な障害や災害が起きたとき、どこまで備える必要がありますか？バックアップの保管についてもお聞かせください"
+        },
+        {
+          "id": "backup_immutable",
+          "label": "バックアップの不変化(改ざん・削除の防止)",
+          "level": "detail",
+          "required": false,
+          "type": "select",
+          "options": [
+            "なし",
+            "あり(WORM・オブジェクトロック等)"
+          ],
+          "example": "あり(WORM・オブジェクトロック等)"
+        },
+        {
+          "id": "sla_exclusion",
+          "label": "外部サービス障害の免責範囲",
+          "level": "detail",
+          "required": false,
+          "type": "multi-select",
+          "options": [
+            "クラウド基盤",
+            "決済代行",
+            "外部API",
+            "通信回線",
+            "免責なし"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "performance",
+      "title": "性能・拡張性要件",
+      "short_name": "性能・拡張性",
+      "fields": [
+        {
+          "id": "users_registered",
+          "label": "登録ユーザー数 (名)",
+          "level": "basic",
+          "required": true,
+          "type": "number",
+          "min": 0,
+          "step": 100,
+          "interview_question": "利用者数(登録数・1日の利用者・同時利用)と、アクセスが集中する時期、今後の増加見込みを教えてください"
+        },
+        {
+          "id": "dau",
+          "label": "DAU (1日あたり利用者数・名)",
+          "level": "basic",
+          "required": true,
+          "type": "number",
+          "min": 0,
+          "step": 100,
+          "interview_question": "利用者数(登録数・1日の利用者・同時利用)と、アクセスが集中する時期、今後の増加見込みを教えてください"
+        },
+        {
+          "id": "growth",
+          "label": "3年後の成長率",
+          "level": "detail",
+          "required": false,
+          "type": "select",
+          "options": [
+            "100%(増加なし)",
+            "150%",
+            "200%",
+            "300%以上"
+          ],
+          "example": "150%",
+          "interview_question": "利用者数(登録数・1日の利用者・同時利用)と、アクセスが集中する時期、今後の増加見込みを教えてください"
+        },
+        {
+          "id": "concurrent",
+          "label": "ピーク時同時接続数",
+          "level": "basic",
+          "required": true,
+          "type": "number",
+          "min": 0,
+          "interview_question": "利用者数(登録数・1日の利用者・同時利用)と、アクセスが集中する時期、今後の増加見込みを教えてください"
+        },
+        {
+          "id": "peak_timing",
+          "label": "ピーク発生タイミング",
+          "level": "detail",
+          "required": false,
+          "type": "multi-select",
+          "options": [
+            "常時",
+            "始業・昼休み",
+            "月末・締日",
+            "キャンペーン・セール時",
+            "季節要因"
+          ],
+          "example": [
+            "始業・昼休み"
+          ],
+          "interview_question": "利用者数(登録数・1日の利用者・同時利用)と、アクセスが集中する時期、今後の増加見込みを教えてください"
+        },
+        {
+          "id": "response",
+          "label": "目標応答速度 (ms)",
+          "level": "basic",
+          "required": true,
+          "type": "number",
+          "min": 0,
+          "interview_question": "画面表示や操作の速さについて、利用者が不満を感じる目安はありますか？時間のかかる集計や帳票はありますか？"
+        },
+        {
+          "id": "response_basis",
+          "label": "応答速度の測定基準",
+          "level": "detail",
+          "required": false,
+          "type": "select",
+          "options": [
+            "平均",
+            "95パーセンタイル",
+            "99パーセンタイル"
+          ],
+          "example": "95パーセンタイル",
+          "interview_question": "画面表示や操作の速さについて、利用者が不満を感じる目安はありますか？時間のかかる集計や帳票はありますか？"
+        },
+        {
+          "id": "report_response",
+          "label": "帳票・集計の応答時間 (秒)",
+          "level": "detail",
+          "required": false,
+          "type": "number",
+          "min": 1,
+          "example": 10,
+          "interview_question": "画面表示や操作の速さについて、利用者が不満を感じる目安はありますか？時間のかかる集計や帳票はありますか？"
+        },
+        {
+          "id": "report_async",
+          "label": "応答時間超過時の扱い",
+          "level": "detail",
+          "required": false,
+          "type": "select",
+          "options": [
+            "非同期バッチ化する",
+            "同期処理のまま"
+          ],
+          "example": "非同期バッチ化する",
+          "interview_question": "画面表示や操作の速さについて、利用者が不満を感じる目安はありますか？時間のかかる集計や帳票はありますか？"
+        },
+        {
+          "id": "batch",
+          "label": "夜間バッチ",
+          "level": "basic",
+          "required": true,
+          "type": "select",
+          "options": [
+            "なし",
+            "日次のみ",
+            "日次+月次"
+          ],
+          "interview_question": "夜間・月次などの一括処理や、データ量の増加と保管期間の想定を教えてください"
+        },
+        {
+          "id": "batch_deadline",
+          "label": "バッチ完了期限",
+          "level": "detail",
+          "required": false,
+          "type": "select",
+          "options": [
+            "始業前(7:00)",
+            "始業時(9:00)",
+            "当日中"
+          ],
+          "example": "始業前(7:00)",
+          "show_if": {
+            "id": "batch",
+            "not": "なし"
+          },
+          "interview_question": "夜間・月次などの一括処理や、データ量の増加と保管期間の想定を教えてください"
+        },
+        {
+          "id": "data_growth",
+          "label": "データ増加量 (GB/年)",
+          "level": "basic",
+          "required": true,
+          "type": "number",
+          "min": 0,
+          "interview_question": "夜間・月次などの一括処理や、データ量の増加と保管期間の想定を教えてください"
+        },
+        {
+          "id": "data_years",
+          "label": "データ保管想定年数 (年)",
+          "level": "detail",
+          "required": false,
+          "type": "number",
+          "min": 1,
+          "example": 5,
+          "interview_question": "夜間・月次などの一括処理や、データ量の増加と保管期間の想定を教えてください"
+        },
+        {
+          "id": "scaling",
+          "label": "拡張戦略",
+          "level": "basic",
+          "required": true,
+          "type": "select",
+          "options": [
+            "固定構成",
+            "手動スケール",
+            "自動スケールアップ",
+            "自動スケールアウト"
+          ],
+          "interview_question": "利用者数(登録数・1日の利用者・同時利用)と、アクセスが集中する時期、今後の増加見込みを教えてください"
+        },
+        {
+          "id": "scale_max",
+          "label": "最大スケール台数 (台)",
+          "level": "detail",
+          "required": false,
+          "type": "number",
+          "min": 1,
+          "example": 4,
+          "show_if": {
+            "id": "scaling",
+            "in": [
+              "自動スケールアップ",
+              "自動スケールアウト"
+            ]
+          }
+        },
+        {
+          "id": "bulk_max_rows",
+          "label": "大量処理の上限:1回あたり最大件数 (件)",
+          "level": "detail",
+          "required": false,
+          "type": "number",
+          "min": 1,
+          "step": 1000,
+          "example": 10000
+        },
+        {
+          "id": "bulk_max_mb",
+          "label": "大量処理の上限:最大ファイルサイズ (MB)",
+          "level": "detail",
+          "required": false,
+          "type": "number",
+          "min": 1,
+          "example": 50
+        },
+        {
+          "id": "archive",
+          "label": "データアーカイブ",
+          "level": "detail",
+          "required": false,
+          "type": "select",
+          "options": [
+            "なし",
+            "1年経過で退避",
+            "3年経過で退避",
+            "5年経過で退避"
+          ],
+          "example": "なし"
+        },
+        {
+          "id": "loadtest_env",
+          "label": "負荷テスト環境",
+          "level": "detail",
+          "required": false,
+          "type": "select",
+          "options": [
+            "本番同等",
+            "本番の1/2構成",
+            "本番の1/4構成",
+            "実施しない"
+          ],
+          "example": "本番の1/2構成"
+        },
+        {
+          "id": "loadtest_data",
+          "label": "負荷テストのデータ量 (万件)",
+          "level": "detail",
+          "required": false,
+          "type": "number",
+          "min": 1,
+          "example": 10,
+          "show_if": {
+            "id": "loadtest_env",
+            "not": "実施しない"
+          }
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "運用・保守性要件",
+      "short_name": "運用・保守性",
+      "fields": [
+        {
+          "id": "monitoring",
+          "label": "監視項目",
+          "level": "basic",
+          "required": true,
+          "type": "multi-select",
+          "options": [
+            "死活監視",
+            "リソース監視",
+            "ログ監視",
+            "APM(性能監視)",
+            "外形監視(URL)"
+          ],
+          "interview_question": "障害時の対応時間帯(夜間・休日)や、監視・通知の要望を教えてください"
+        },
+        {
+          "id": "monitor_interval",
+          "label": "監視間隔",
+          "level": "detail",
+          "required": false,
+          "type": "select",
+          "options": [
+            "1分",
+            "5分",
+            "15分"
+          ],
+          "example": "5分"
+        },
+        {
+          "id": "alert_channel",
+          "label": "アラート通知先",
+          "level": "basic",
+          "required": true,
+          "type": "multi-select",
+          "options": [
+            "メール",
+            "Slack・Teams",
+            "電話・SMS"
+          ],
+          "interview_question": "障害時の対応時間帯(夜間・休日)や、監視・通知の要望を教えてください"
+        },
+        {
+          "id": "alert_latency",
+          "label": "異常検知から通知までの時間",
+          "level": "detail",
+          "required": false,
+          "type": "select",
+          "options": [
+            "即時",
+            "5分以内",
+            "15分以内",
+            "30分以内"
+          ],
+          "example": "5分以内",
+          "interview_question": "障害時の対応時間帯(夜間・休日)や、監視・通知の要望を教えてください"
+        },
+        {
+          "id": "log_types",
+          "label": "取得ログの種類",
+          "level": "detail",
+          "required": false,
+          "type": "multi-select",
+          "options": [
+            "アクセスログ",
+            "アプリエラーログ",
+            "操作監査ログ",
+            "DBクエリログ"
+          ],
+          "example": [
+            "アクセスログ",
+            "アプリエラーログ"
+          ],
+          "interview_question": "操作履歴やアクセスログを、何を・どのくらいの期間残す必要がありますか？"
+        },
+        {
+          "id": "log_retention",
+          "label": "ログ保存期間",
+          "level": "basic",
+          "required": true,
+          "type": "select",
+          "options": [
+            "90日",
+            "1年",
+            "3年",
+            "5年以上"
+          ],
+          "interview_question": "操作履歴やアクセスログを、何を・どのくらいの期間残す必要がありますか？"
+        },
+        {
+          "id": "support_hours",
+          "label": "運用サポート時間",
+          "level": "basic",
+          "required": true,
+          "type": "select",
+          "options": [
+            "平日日中",
+            "平日日中+緊急時24時間受付",
+            "24時間365日"
+          ],
+          "interview_question": "障害時の対応時間帯(夜間・休日)や、監視・通知の要望を教えてください"
+        },
+        {
+          "id": "offhours_response",
+          "label": "夜間・休日の障害対応",
+          "level": "basic",
+          "required": true,
+          "type": "select",
+          "options": [
+            "翌営業日対応",
+            "オンコール(通知のみ)",
+            "常駐・即時対応"
+          ],
+          "interview_question": "障害時の対応時間帯(夜間・休日)や、監視・通知の要望を教えてください"
+        },
+        {
+          "id": "deliverables",
+          "label": "引き渡し成果物",
+          "level": "detail",
+          "required": false,
+          "type": "multi-select",
+          "options": [
+            "運用手順書",
+            "環境構築書",
+            "構成図",
+            "ソースコード",
+            "設計書",
+            "テスト結果"
+          ],
+          "example": [
+            "運用手順書",
+            "環境構築書",
+            "構成図",
+            "ソースコード"
+          ]
+        },
+        {
+          "id": "renewal",
+          "label": "SSL証明書・ドメイン・APIキー更新",
+          "level": "detail",
+          "required": false,
+          "type": "select",
+          "options": [
+            "自動更新",
+            "自社が更新",
+            "クライアントが更新"
+          ],
+          "example": "自動更新"
+        },
+        {
+          "id": "batch_delay",
+          "label": "夜間バッチ遅延時の扱い",
+          "level": "detail",
+          "required": false,
+          "type": "select",
+          "options": [
+            "完了まで業務開始を待つ",
+            "スキップして業務開始",
+            "都度判断"
+          ],
+          "example": "都度判断",
+          "show_if": {
+            "id": "batch",
+            "not": "なし"
+          }
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "title": "セキュリティ要件",
+      "short_name": "セキュリティ",
+      "fields": [
+        {
+          "id": "auth",
+          "label": "認証方式",
+          "level": "basic",
+          "required": true,
+          "type": "select",
+          "options": [
+            "ID/Passwordのみ",
+            "ID/Password+MFA",
+            "SSO(SAML/OIDC)",
+            "SSO+MFA",
+            "パスキー(FIDO2)"
+          ],
+          "interview_question": "ログインの方法や、利用者ごとの権限分けについて、ご要望を教えてください"
+        },
+        {
+          "id": "mfa_method",
+          "label": "MFAの認証手段",
+          "level": "detail",
+          "required": false,
+          "type": "select",
+          "options": [
+            "SMS・メールのワンタイムパスワード",
+            "認証アプリ(TOTP)",
+            "プッシュ通知",
+            "パスキー・FIDOセキュリティキー"
+          ],
+          "example": "パスキー・FIDOセキュリティキー",
+          "show_if": {
+            "id": "auth",
+            "in": [
+              "ID/Password+MFA",
+              "SSO+MFA"
+            ]
+          },
+          "interview_question": "ログインの方法や、利用者ごとの権限分けについて、ご要望を教えてください"
+        },
+        {
+          "id": "admin_ip",
+          "label": "管理画面のIP制限",
+          "level": "detail",
+          "required": false,
+          "type": "select",
+          "options": [
+            "なし",
+            "あり"
+          ],
+          "example": "なし"
+        },
+        {
+          "id": "pw_length",
+          "label": "パスワード最小文字数 (文字)",
+          "level": "detail",
+          "required": false,
+          "type": "number",
+          "min": 8,
+          "max": 64,
+          "example": 12
+        },
+        {
+          "id": "pw_charset",
+          "label": "パスワードの複雑性ルール(文字種の要件)",
+          "level": "detail",
+          "required": false,
+          "type": "select",
+          "options": [
+            "英数字",
+            "英数字+記号",
+            "大小英字・数字・記号すべて",
+            "複雑性ルールを課さない(長さ・漏えい照合を重視)"
+          ],
+          "example": "複雑性ルールを課さない(長さ・漏えい照合を重視)"
+        },
+        {
+          "id": "pw_rotation",
+          "label": "パスワードの定期変更",
+          "level": "detail",
+          "required": false,
+          "type": "select",
+          "options": [
+            "定期変更しない(漏えい・侵害の疑い時のみ)",
+            "90日ごと",
+            "180日ごと",
+            "1年ごと"
+          ],
+          "example": "定期変更しない(漏えい・侵害の疑い時のみ)"
+        },
+        {
+          "id": "lockout",
+          "label": "ロックアウト基準",
+          "level": "basic",
+          "required": true,
+          "type": "select",
+          "options": [
+            "なし",
+            "3回失敗でロック",
+            "5回失敗でロック",
+            "10回失敗でロック"
+          ],
+          "interview_question": "ログインの方法や、利用者ごとの権限分けについて、ご要望を教えてください"
+        },
+        {
+          "id": "rbac",
+          "label": "権限管理",
+          "level": "basic",
+          "required": true,
+          "type": "select",
+          "options": [
+            "権限分けなし",
+            "2ロール(管理者・一般)",
+            "3ロール以上",
+            "細粒度(画面・API単位)"
+          ],
+          "interview_question": "ログインの方法や、利用者ごとの権限分けについて、ご要望を教えてください"
+        },
+        {
+          "id": "network_model",
+          "label": "ネットワーク・アクセス制御の考え方",
+          "level": "detail",
+          "required": false,
+          "type": "select",
+          "options": [
+            "境界防御(社内ネットワークは信頼)",
+            "セグメント分離(最小限の通信のみ許可)",
+            "ゼロトラスト(常に検証)"
+          ],
+          "example": "セグメント分離(最小限の通信のみ許可)"
+        },
+        {
+          "id": "encryption",
+          "label": "暗号化範囲",
+          "level": "basic",
+          "required": true,
+          "type": "multi-select",
+          "options": [
+            "通信時(TLS)",
+            "DB保存時(TDE)",
+            "アプリ層での暗号化",
+            "バックアップの暗号化"
+          ],
+          "interview_question": "システムで扱う情報の種類(個人情報・決済情報・未成年のデータなど)と、その保護の考え方を教えてください"
+        },
+        {
+          "id": "crypto_mgmt",
+          "label": "暗号・証明書の管理",
+          "level": "detail",
+          "required": false,
+          "type": "select",
+          "options": [
+            "特に管理していない",
+            "証明書の一覧を管理し、有効期限を監視",
+            "上記に加え、暗号方式・暗号スイートを年1回見直す"
+          ],
+          "example": "上記に加え、暗号方式・暗号スイートを年1回見直す"
+        },
+        {
+          "id": "tls_min",
+          "label": "TLSの最低バージョン",
+          "level": "detail",
+          "required": false,
+          "type": "select",
+          "options": [
+            "TLS 1.2以上",
+            "TLS 1.3のみ"
+          ],
+          "example": "TLS 1.2以上"
+        },
+        {
+          "id": "vuln_scan",
+          "label": "脆弱性診断",
+          "level": "basic",
+          "required": true,
+          "type": "select",
+          "options": [
+            "実施しない",
+            "リリース前に1回",
+            "リリース前+年1回"
+          ],
+          "interview_question": "守る必要がある法令・業界基準・社内ルールはありますか？(個人情報保護法、PCI DSS、FISC、ISMAPなど)"
+        },
+        {
+          "id": "vuln_scan_by",
+          "label": "診断の実施主体",
+          "level": "detail",
+          "required": false,
+          "type": "select",
+          "options": [
+            "内製",
+            "外部ベンダー"
+          ],
+          "example": "外部ベンダー",
+          "show_if": {
+            "id": "vuln_scan",
+            "not": "実施しない"
+          },
+          "interview_question": "守る必要がある法令・業界基準・社内ルールはありますか？(個人情報保護法、PCI DSS、FISC、ISMAPなど)"
+        },
+        {
+          "id": "vendor_mgmt",
+          "label": "委託先・サプライヤーの管理",
+          "level": "detail",
+          "required": false,
+          "type": "select",
+          "options": [
+            "特に実施しない",
+            "契約で安全管理措置を規定",
+            "契約規定に加え、定期的に監査・評価する"
+          ],
+          "example": "契約規定に加え、定期的に監査・評価する"
+        },
+        {
+          "id": "ai_usage",
+          "label": "AI/LLM機能の利用",
+          "level": "detail",
+          "required": false,
+          "type": "select",
+          "options": [
+            "利用しない",
+            "社内業務での利用のみ",
+            "顧客向け機能に組み込む"
+          ],
+          "example": "社内業務での利用のみ"
+        },
+        {
+          "id": "ai_controls",
+          "label": "AI/LLM利用時のセキュリティ対策",
+          "level": "detail",
+          "required": false,
+          "type": "multi-select",
+          "options": [
+            "プロンプトインジェクション対策",
+            "出力の検証・フィルタリング",
+            "入力データの機密区分管理",
+            "AIの権限最小化・重要操作の人間承認"
+          ],
+          "example": [
+            "プロンプトインジェクション対策",
+            "出力の検証・フィルタリング"
+          ],
+          "show_if": {
+            "id": "ai_usage",
+            "in": [
+              "社内業務での利用のみ",
+              "顧客向け機能に組み込む"
+            ]
+          }
+        },
+        {
+          "id": "child_data",
+          "label": "16歳未満の個人情報の取扱い",
+          "level": "detail",
+          "required": false,
+          "type": "select",
+          "options": [
+            "取り扱わない",
+            "取り扱う(法定代理人の関与を設計に含める)",
+            "取り扱う(対応は未定)"
+          ],
+          "example": "取り扱わない",
+          "interview_question": "システムで扱う情報の種類(個人情報・決済情報・未成年のデータなど)と、その保護の考え方を教えてください"
+        },
+        {
+          "id": "compliance",
+          "label": "適用法令・基準",
+          "level": "basic",
+          "required": true,
+          "type": "multi-select",
+          "options": [
+            "個人情報保護法",
+            "PCI DSS v4.0.1",
+            "FISC安全対策基準(第14版)",
+            "ISMAP",
+            "ISO27001:2022(ISMS)",
+            "社内セキュリティポリシー",
+            "該当なし"
+          ],
+          "interview_question": "守る必要がある法令・業界基準・社内ルールはありますか？(個人情報保護法、PCI DSS、FISC、ISMAPなど)"
+        }
+      ]
+    },
+    {
+      "id": "migration",
+      "title": "移行性要件",
+      "short_name": "移行性",
+      "fields": [
+        {
+          "id": "migration_needed",
+          "label": "移行の有無",
+          "level": "basic",
+          "required": true,
+          "type": "select",
+          "options": [
+            "なし(新規構築)",
+            "あり"
+          ],
+          "interview_question": "既存システムからのデータ移行はありますか？ある場合、移行する範囲・切り替え方法・停止できる時間を教えてください"
+        },
+        {
+          "id": "migration_scope",
+          "label": "移行対象データ範囲",
+          "level": "detail",
+          "required": false,
+          "type": "select",
+          "options": [
+            "マスタのみ",
+            "マスタ+直近1年",
+            "マスタ+直近3年",
+            "全件"
+          ],
+          "example": "マスタ+直近3年",
+          "show_if": {
+            "id": "migration_needed",
+            "equals": "あり"
+          },
+          "interview_question": "既存システムからのデータ移行はありますか？ある場合、移行する範囲・切り替え方法・停止できる時間を教えてください"
+        },
+        {
+          "id": "cutover",
+          "label": "切り替え方式",
+          "level": "basic",
+          "required": true,
+          "type": "select",
+          "options": [
+            "一括切り替え",
+            "段階移行",
+            "並行稼働"
+          ],
+          "show_if": {
+            "id": "migration_needed",
+            "equals": "あり"
+          },
+          "interview_question": "既存システムからのデータ移行はありますか？ある場合、移行する範囲・切り替え方法・停止できる時間を教えてください"
+        },
+        {
+          "id": "cutover_downtime",
+          "label": "切り替え時の許容停止時間 (時間)",
+          "level": "basic",
+          "required": true,
+          "type": "number",
+          "min": 0,
+          "show_if": {
+            "id": "migration_needed",
+            "equals": "あり"
+          },
+          "interview_question": "既存システムからのデータ移行はありますか？ある場合、移行する範囲・切り替え方法・停止できる時間を教えてください"
+        },
+        {
+          "id": "rehearsal",
+          "label": "移行リハーサル回数 (回)",
+          "level": "basic",
+          "required": true,
+          "type": "number",
+          "min": 0,
+          "max": 5,
+          "show_if": {
+            "id": "migration_needed",
+            "equals": "あり"
+          },
+          "interview_question": "既存システムからのデータ移行はありますか？ある場合、移行する範囲・切り替え方法・停止できる時間を教えてください"
+        }
+      ]
+    },
+    {
+      "id": "environment",
+      "title": "システム環境要件",
+      "short_name": "システム環境",
+      "fields": [
+        {
+          "id": "browsers",
+          "label": "対応PCブラウザ",
+          "level": "basic",
+          "required": true,
+          "type": "multi-select",
+          "options": [
+            "Chrome",
+            "Edge",
+            "Safari",
+            "Firefox"
+          ],
+          "interview_question": "利用する端末・ブラウザ(スマホ対応を含む)を教えてください"
+        },
+        {
+          "id": "mobile",
+          "label": "スマートフォン対応",
+          "level": "basic",
+          "required": true,
+          "type": "select",
+          "options": [
+            "対応しない",
+            "レスポンシブWeb",
+            "ネイティブアプリ"
+          ],
+          "interview_question": "利用する端末・ブラウザ(スマホ対応を含む)を教えてください"
+        },
+        {
+          "id": "integration",
+          "label": "外部システム連携",
+          "level": "basic",
+          "required": true,
+          "type": "select",
+          "options": [
+            "なし",
+            "あり"
+          ],
+          "interview_question": "他のシステム(会計・基幹・決済など)との連携はありますか？連携の方法と、連携先が止まった時の扱いも教えてください"
+        },
+        {
+          "id": "integ_method",
+          "label": "連携方式",
+          "level": "detail",
+          "required": false,
+          "type": "select",
+          "options": [
+            "REST API",
+            "SFTP・ファイル連携",
+            "メッセージキュー",
+            "DB直接連携"
+          ],
+          "example": "REST API",
+          "show_if": {
+            "id": "integration",
+            "equals": "あり"
+          },
+          "interview_question": "他のシステム(会計・基幹・決済など)との連携はありますか？連携の方法と、連携先が止まった時の扱いも教えてください"
+        },
+        {
+          "id": "integ_retry",
+          "label": "自動リトライ回数 (回)",
+          "level": "detail",
+          "required": false,
+          "type": "number",
+          "min": 0,
+          "max": 5,
+          "example": 3,
+          "show_if": {
+            "id": "integration",
+            "equals": "あり"
+          }
+        },
+        {
+          "id": "integ_timeout",
+          "label": "連携タイムアウト (秒)",
+          "level": "detail",
+          "required": false,
+          "type": "number",
+          "min": 1,
+          "example": 30,
+          "show_if": {
+            "id": "integration",
+            "equals": "あり"
+          }
+        },
+        {
+          "id": "integ_failure",
+          "label": "外部連携先ダウン時の挙動",
+          "level": "basic",
+          "required": true,
+          "type": "select",
+          "options": [
+            "エラー表示",
+            "キュー蓄積後に自動再送",
+            "手動リカバリ"
+          ],
+          "show_if": {
+            "id": "integration",
+            "equals": "あり"
+          },
+          "interview_question": "他のシステム(会計・基幹・決済など)との連携はありますか？連携の方法と、連携先が止まった時の扱いも教えてください"
+        },
+        {
+          "id": "timezone",
+          "label": "タイムゾーン",
+          "level": "detail",
+          "required": false,
+          "type": "select",
+          "options": [
+            "JST統一",
+            "DBはUTC・画面はJST"
+          ],
+          "example": "JST統一"
+        },
+        {
+          "id": "charset",
+          "label": "文字コード",
+          "level": "detail",
+          "required": false,
+          "type": "select",
+          "options": [
+            "UTF-8",
+            "UTF-8(絵文字対応)",
+            "Shift_JIS(レガシー連携用)"
+          ],
+          "example": "UTF-8"
+        },
+        {
+          "id": "green_it",
+          "label": "環境負荷(省エネ・カーボン)への配慮",
+          "level": "detail",
+          "required": false,
+          "type": "select",
+          "options": [
+            "考慮しない",
+            "データセンター・リージョンの再エネ比率やPUEを考慮",
+            "CO2排出量を計測・報告する"
+          ],
+          "example": "データセンター・リージョンの再エネ比率やPUEを考慮"
+        }
+      ]
+    }
+  ]
+}
